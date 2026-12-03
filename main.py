@@ -30,7 +30,9 @@ def self_check(text):
 def main():
     self_check(ENTRY)
 
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # Guard: an explicitly empty MAKEFUN_OUTPUT_DIR should fall back to
+    # the default instead of producing a bare relative path.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
 
